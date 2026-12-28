@@ -51,11 +51,16 @@ export class OpenAIBackend implements TranscriptionBackend {
 		this.participantInfo = participantInfo;
 		this.wsUrl = wsUrl ?? OPENAI_WS_URL;
 		this.apiKey = apiKey ?? config.openai.apiKey;
-		
-		if (wsUrl) {
+
+		if (wsUrl) {	
+			logger.info(`Attempting to complement the custom Websocket URL: ${wsUrl}`);
+			logger.info(`With participant: ${JSON.stringify(participantInfo)}`)
 			const url = new URL(wsUrl);
 			url.searchParams.set('participantId', participantInfo.id);
 			this.wsUrl = url.toString();
+			logger.info(`Final WebSocket customized URL: ${this.wsUrl}`);
+		} else {
+			logger.info(`The provided Websocket custom URL is not valid: ${wsUrl}`);
 		}
 	}
 
