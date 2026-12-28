@@ -51,6 +51,12 @@ export class OpenAIBackend implements TranscriptionBackend {
 		this.participantInfo = participantInfo;
 		this.wsUrl = wsUrl ?? OPENAI_WS_URL;
 		this.apiKey = apiKey ?? config.openai.apiKey;
+		
+		if (wsUrl) {
+			const url = new URL(wsUrl);
+			url.searchParams.set('participantId', participantInfo.id);
+			this.wsUrl = url.toString();
+		}
 	}
 
 	async connect(backendConfig: BackendConfig): Promise<void> {
